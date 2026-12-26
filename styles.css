@@ -46,7 +46,7 @@ kbd{font:500 .8125rem/1 var(--mono);padding:.3rem .45rem;border-radius:999px;bac
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;width:min(70rem,100% - 3rem);margin:clamp(6rem,13vh,9rem) auto 0}
 .hero h1{font-size:clamp(2.85rem,9vw,6.9rem);white-space:nowrap;font-weight:600;letter-spacing:-.035em;margin-bottom:1.4rem}
-.hero p{font-size:clamp(1.0625rem,1.5vw,1.25rem);max-width:35rem;line-height:1.5}
+.hero p{font-size:clamp(1rem,1.4vw,1.1875rem);max-width:36rem;line-height:1.45}
 .hero p+p{margin-top:.6rem}
 .hero b{white-space:nowrap}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
@@ -64,25 +64,30 @@ kbd{font:500 .8125rem/1 var(--mono);padding:.3rem .45rem;border-radius:999px;bac
 /* work as a subway line */
 #work{padding-block:clamp(3rem,8vw,6rem)}
 .line{list-style:none;padding:0;margin-top:3rem;position:relative}
-.line li{position:relative;display:grid;grid-template-columns:15rem 1fr;gap:0 5.5rem;padding-bottom:3.25rem}
-.line li:last-child{padding-bottom:0}
-.line li::before{content:'';position:absolute;left:17.25rem;top:.9rem;bottom:-.9rem;width:10px;background:var(--red)}
-.line li:last-child::before{display:none}
+.line .stop{position:relative;display:grid;grid-template-columns:15rem 1fr;gap:0 5.5rem;padding-bottom:3.25rem}
+.line .stop:last-child{padding-bottom:0}
+.line .stop::before{content:'';position:absolute;left:17.25rem;top:.9rem;bottom:-.9rem;width:10px;background:var(--red)}
+.line .stop:last-child::before{display:none}
 .line .next::before{background:repeating-linear-gradient(var(--red) 0 12px,transparent 12px 20px)}
-.line li::after{content:'';position:absolute;left:16.55rem;top:.15rem;width:32px;height:32px;border-radius:50%;background:var(--paper);border:6px solid var(--ink);transition:background-color .5s}
+.line .stop::after{content:'';position:absolute;left:16.55rem;top:.15rem;width:32px;height:32px;border-radius:50%;background:var(--paper);border:6px solid var(--ink);transition:background-color .5s}
 .line .next::after{border-color:var(--red);animation:arrive 2.4s ease-in-out infinite}
 @keyframes arrive{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--red) 26%,transparent)}}
 .line .when{text-align:right;color:var(--soft);padding-top:.35rem}
 .line h3 small{display:block;font:500 1.0625rem/1.4 var(--body);letter-spacing:0;margin-top:.25rem}
-.line p{margin-top:.6rem;max-width:56ch}
+ul{padding-left:1.15rem;list-style:disc}
+li::marker{color:var(--red)}
+.line ul{margin-top:.7rem;max-width:44rem}
+.line ul li+li,.pair li+li,.eats li+li{margin-top:.55rem}
+#skills{padding-bottom:clamp(2rem,5vw,4rem)}
+dl{display:grid;grid-template-columns:15rem 1fr;gap:.8rem 1.5rem;margin-top:2rem}
+dt{font:600 1.1875rem/1.4 var(--display)}dd{max-width:44rem}
 
 /* projects */
 #projects{padding-block:clamp(3rem,8vw,6rem)}
+
 .eats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem 4rem;align-items:center;margin-top:3rem}
 .eats h3{font-size:clamp(2rem,3.6vw,2.75rem)}
 .eats-text>*+*{margin-top:1rem}
-.eats ul{padding-left:1.1rem;margin-top:.5rem}
-.eats li{margin-top:.35rem}.eats li::marker{color:var(--red)}
 .phones{position:relative;aspect-ratio:1/1.02}
 .phones img{position:absolute;width:43%;border-radius:1.4rem;box-shadow:0 18px 40px #0a16224d;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
 .phones img:nth-child(1){left:0;top:9%;transform:rotate(-7deg)}
@@ -170,15 +175,15 @@ dialog::backdrop{background:#06101acc}
 
 @media (max-width:820px){
   .bar nav{display:none}
-  .eats,.pair{grid-template-columns:1fr}
-  .line li{grid-template-columns:1fr;padding-left:3.6rem}
-  .line li::before{left:11px}.line li::after{left:0}
+  .eats,.pair,dl{grid-template-columns:1fr}dd{margin-bottom:.8rem}
+  .line .stop{grid-template-columns:1fr;padding-left:3.6rem}
+  .line .stop::before{left:11px}.line .stop::after{left:0}
   .line .when{text-align:left;order:-1;padding-top:.3rem}
   .line h3{margin-top:.2rem}
   .phones{max-width:30rem;width:100%;margin-inline:auto}
 }
 @media (max-width:560px){
-  .hero-in{margin-top:5.5rem}
+  .hero{min-height:max(53rem,100svh)}.hero-in{margin-top:5.5rem}
   .wrap,.hero-in,.clock{width:calc(100% - 2.25rem)}
   .clock{padding-bottom:2rem;gap:.2rem 1rem}.clock label{min-width:0;flex:1}.clock button{order:1}.clock input{order:2;flex:1 0 100%}
   .icons{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);left:.5rem;right:.5rem}

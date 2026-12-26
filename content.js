@@ -13,19 +13,35 @@ window.KRISH = {
   },
   jobs: [
     { company: 'Sun Life', title: 'Digital Project Manager', team: 'Corporate Real Estate', start: '2027-01', end: null, months: null, when: 'Starts January 2027', next: true,
-      note: 'Joining Corporate Real Estate to manage digital signage and real estate technology projects, including data reporting.' },
+      points: [
+        '**Digital signage** initiatives, corporate real estate technology, data reporting and analytics, process improvement and stakeholder coordination'
+      ] },
     { company: 'FanDuel', title: 'Product Strategy and Analytics Intern', team: 'Customer Retention & Growth', start: '2026-05', end: '2026-08', months: 4, when: 'May to August 2026',
-      note: 'Built a Slack AI agent that answers promotion-planning questions with cited sources. Built the weekly Databricks SQL report on promotion profitability and owned daily reporting for Ontario and Alberta.' },
+      points: [
+        'Built an **AI research intelligence agent** using Claude Code and Copilot Studio to synthesize Slack discussions and verified sources into request-specific insights and marketing recommendations for upcoming sporting events',
+        'Owned daily commercial performance reporting across Ontario and Alberta **(2 live markets)** spanning the FIFA World Cup, Wimbledon, MLB, and F1, delivering stakeholder briefings on handle, GGR, and retention KPIs from **Databricks SQL** and Excel phasing models to a **100+ member Slack channel**',
+        'Stood up Alberta daily performance reporting from go-live and diagnosed that its margin was driven by **8x higher bonus-bet mix** vs. Ontario, redirecting leadership toward true NGR as the market-health metric'
+      ] },
     { company: 'KPMG', title: 'Technology Management Consultant Intern', team: 'Project Management Office', start: '2026-01', end: '2026-04', months: 4, when: 'January to April 2026',
-      note: 'Mapped legacy finance data to Oracle Fusion, traced missing orders with SQL and automated bid reporting in Power Automate. Coordinated 4 workstreams on a Salesforce implementation.' },
+      points: [
+        'Oversaw **4 cross-functional work-streams** supporting a **Salesforce implementation**, revamped delivery processes and defined implementation road-map and execution plan; worked day-to-day with consulting teams and client stakeholders to manage and prioritize requirements backlog',
+        'Designed and executed a **Delivery Effectiveness Program**, used project metrics and KPIs to identify process improvements leading to a **20% reduction in overdue deliverables** across 4 implementation work-streams',
+        'Launched **3 client training programs** on Salesforce workflows and Agile delivery principles for Finance, Technology and Leadership to promote an iterative and user-focused approach to enterprise transformation'
+      ] },
     { company: 'Dayforce', title: 'Product Consultant Intern', team: 'Client Delivery', start: '2025-08', end: '2025-12', months: 5, when: 'August to December 2025',
-      note: 'Produced 50+ client-facing deliverables with Product, Engineering and Sales, including PRDs, white papers and playbooks.' },
+      points: [
+        'Partnered with Product, Engineering, and Sales to translate customer needs and operational data into value-driven solutions',
+        'Produced **50+ customer-facing deliverables** including PRDs, white papers, strategic playbooks, and conference outputs, translating complex data into actionable insights that communicated product value to non-technical stakeholders'
+      ] },
     { company: 'Dayforce', title: 'Global Innovations Intern', team: 'Change Management', start: '2025-01', end: '2025-04', months: 4, when: 'January to April 2025',
-      note: 'Drove 70%+ adoption of a new AI sales tool in its first month. Replaced manual monthly KPI reporting with a Power BI dashboard, saving 20+ hours/month.' }
+      points: [
+        'Drove **70%+ adoption** of a new AI sales tool in month one across **5+ teams** by running interviews with **10+ advisors**, standardizing terminology into an SOP, and building leadership dashboards to track adoption',
+        'Replaced manual monthly KPI reporting across **4+ regions** with an automated **Power BI dashboard** fed from a **Salesforce data warehouse**, cutting **20+ hours/month** of manual work'
+      ] }
   ],
   projects: [
-    { name: 'Trending Eats', year: 2026, ai: 1, what: 'Food discovery app that turns TikTok videos into verified restaurant listings', stack: 'React Native, Express, Next.js, PostgreSQL, Gemini, Google Places', link: 'https://github.com/Kbhamare44/trending-eats-Pipeline' },
-    { name: 'FanDuel promotions agent', year: 2026, ai: 1, what: 'Slack agent that compares competitor offers and answers with cited sources', stack: 'Claude Code, Copilot Studio, Databricks SQL', link: null },
+    { name: 'Trending Eats', year: 2026, ai: 1, what: 'Mobile food-discovery app that turns scattered TikTok recommendations into verified restaurant listings and nearby plans', stack: 'React Native, Express, Next.js, PostgreSQL, Gemini, Google Places', link: 'https://github.com/Kbhamare44/trending-eats-Pipeline' },
+    { name: 'AI research intelligence agent', year: 2026, ai: 1, what: 'Synthesizes Slack discussions and verified sources into insights and marketing recommendations for FanDuel', stack: 'Claude Code, Copilot Studio', link: null },
     { name: 'LineupFit', year: 2026, ai: 0, what: 'NBA lineup simulator that scores positional balance and on-court chemistry', stack: 'Python, Flask, JavaScript', link: 'https://ultimate-lineup.onrender.com/' },
     { name: 'Business Entertainment Laurier', year: 2024, ai: 0, what: 'Student club with speaker events, fashion shows and a case competition', stack: null, link: 'https://www.instagram.com/belaurier/' }
   ],

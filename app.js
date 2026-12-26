@@ -21,9 +21,9 @@
   paint({ h: Scene.hour, manual: /[?&]t=/.test(location.search) });
 
   // the line
-  $('#line').append(...D.jobs.map(j => el('li', { className: j.next ? 'next' : '' },
+  $('#line').append(...D.jobs.map(j => el('li', { className: j.next ? 'stop next' : 'stop' },
     el('div', { className: 'when', textContent: j.when }),
-    el('div', {}, el('h3', {}, j.company, el('small', { textContent: j.title })), el('p', { textContent: j.note })))));
+    el('div', {}, el('h3', {}, j.company, el('small', { textContent: j.title })), el('ul', {}, ...j.points.map(p => el('li', {}, ...p.split('**').map((t, i) => i % 2 ? el('b', { textContent: t }) : t))))))));
 
   // GitHub activity: real numbers only, and only once there are 200+ in a year
   fetch('/api/contributions').then(r => r.ok ? r.json() : Promise.reject()).then(({ total, days }) => {
@@ -38,7 +38,7 @@
   const fresh = SQL => {
     const db = new SQL.Database();
     db.run('CREATE TABLE jobs(company TEXT,title TEXT,team TEXT,started TEXT,ended TEXT,months INTEGER,notes TEXT);CREATE TABLE projects(name TEXT,year INTEGER,ai INTEGER,what TEXT,stack TEXT,link TEXT);CREATE TABLE skills(name TEXT,kind TEXT);');
-    D.jobs.forEach(j => db.run('INSERT INTO jobs VALUES(?,?,?,?,?,?,?)', [j.company, j.title, j.team, j.start, j.end, j.months, j.note]));
+    D.jobs.forEach(j => db.run('INSERT INTO jobs VALUES(?,?,?,?,?,?,?)', [j.company, j.title, j.team, j.start, j.end, j.months, j.points.join('. ').replaceAll('**', '')]));
     D.projects.forEach(p => db.run('INSERT INTO projects VALUES(?,?,?,?,?,?)', [p.name, p.year, p.ai, p.what, p.stack, p.link])); D.skills.forEach(s => db.run('INSERT INTO skills VALUES(?,?)', s)); return db;
   };
   UI.console = box => {
