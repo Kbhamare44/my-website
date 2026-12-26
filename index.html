@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krish Bhamare</title>
-<meta name="description" content="Krish Bhamare builds AI tools and data products. Formerly FanDuel, KPMG and Dayforce. Business student at Wilfrid Laurier University.">
+<meta name="description" content="Product, data and AI. Incoming Digital Project Manager at Sun Life. Previously at FanDuel, KPMG and Dayforce.">
 <meta property="og:title" content="Krish Bhamare">
-<meta property="og:description" content="I build AI tools and data products. You can query my résumé with SQL.">
+<meta property="og:description" content="Product, data and AI. Previously at FanDuel, KPMG and Dayforce.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krishbhamare.vercel.app/">
 <meta property="og:image" content="https://krishbhamare.vercel.app/assets/img/share.png">
@@ -17,14 +17,14 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#work">Skip to experience</a>
 
 <header class="bar">
   <a class="bar-name" href="#top">Krish Bhamare</a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a>
+    <a href="#work">Experience</a>
     <a href="#projects">Projects</a>
-    <a href="#query">Query me</a>
+    <a href="#query">SQL</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="search-open" type="button" data-open-search><span>Search</span><kbd data-mod>Ctrl K</kbd></button>
@@ -34,13 +34,13 @@
   <section class="hero" aria-label="Introduction">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <h1>Hey, I’m Krish.</h1>
-      <p>I build AI tools and data products, and I like shipping them myself.</p>
-      <p>In January I join <b>Sun Life</b> as a Digital Project Manager. Before that, I was at <b>FanDuel</b>, <b>KPMG</b> and <b>Dayforce</b>.</p>
-      <p>I study business at <b>Laurier</b>, and my app <b>Trending Eats</b> is on the App Store.</p>
+      <h1>Krish Bhamare</h1>
+      <p>Product, data and AI. Business student at <b>Wilfrid Laurier University</b>.</p>
+      <p>Incoming Digital Project Manager at <b>Sun Life</b>. Previously at <b>FanDuel</b>, <b>KPMG</b> and <b>Dayforce</b>.</p>
+      <p>Built and published <b>Trending Eats</b>, a food discovery app on the App Store.</p>
       <div class="hero-actions">
-        <button class="btn btn-main" type="button" data-open-desktop>Open my desktop</button>
-        <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <button class="btn btn-main" type="button" data-open-desktop>Open desktop</button>
+        <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -53,27 +53,27 @@
   </section>
 
   <section id="work" class="wrap">
-    <h2>The line so far</h2>
+    <h2>Experience</h2>
     <ol class="line" id="line"></ol>
   </section>
 
   <section id="projects" class="wrap">
-    <h2>Things I’ve built</h2>
+    <h2>Projects</h2>
     <article class="eats">
       <div class="eats-text">
         <h3>Trending Eats</h3>
-        <p class="lead">It finds the restaurants taking off on TikTok, checks that they’re real, and puts them on a map.</p>
-        <p>The pipeline reads video captions, pulls out the restaurant with Gemini, verifies it with Google Places, and saves only what passes. This was my first app, and I took it from an idea to the App Store.</p>
-        <h4>Calls I made along the way</h4>
+        <p class="lead">Food discovery app that turns TikTok videos into verified restaurant listings on a map.</p>
+        <p>Built the mobile app, REST API, database and AI pipeline. The pipeline reads TikTok captions, extracts restaurant details with Gemini, verifies each place through Google Places and saves valid records to PostgreSQL. Published on the App Store.</p>
+        <h4>Product decisions</h4>
         <ul>
-          <li>People submit spots. The app doesn’t scrape TikTok.</li>
-          <li>Newer posts count for more, so a fresh spot can beat an old favourite.</li>
-          <li>Route planning waited, so the map could launch.</li>
+          <li>Chose community submissions over scraping</li>
+          <li>Designed a trending score based on saves and post age</li>
+          <li>Moved route planning to a later release</li>
         </ul>
         <p class="stack">React Native, Express, Next.js, PostgreSQL, Gemini, Google Places</p>
         <div class="row">
           <a class="btn btn-main" data-link="appStore" target="_blank" rel="noopener" hidden>View on the App Store</a>
-          <a class="btn" data-link="pipeline" target="_blank" rel="noopener">See the pipeline code</a>
+          <a class="btn" data-link="pipeline" target="_blank" rel="noopener">View pipeline code</a>
         </div>
       </div>
       <div class="phones">
@@ -87,16 +87,16 @@
       <article>
         <a class="shot" data-link="lineup" target="_blank" rel="noopener"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
         <h3>LineupFit</h3>
-        <p>Spin for five NBA teams, take one player from each, and find out whether your lineup actually fits together. It scores positions and how players have done on court together.</p>
+        <p>NBA lineup simulator. Users spin for 5 teams, pick 1 player from each and get a score for positional balance and on-court chemistry.</p>
         <p class="stack">Python, Flask, JavaScript</p>
-        <a class="btn" data-link="lineup" target="_blank" rel="noopener">Build a lineup</a>
+        <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open demo</a>
       </article>
       <article>
         <a class="shot" data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-event.webp" width="800" height="450" alt="A full lecture hall at a Business Entertainment Laurier speaker event" loading="lazy"></a>
         <h3>Business Entertainment Laurier</h3>
-        <p>The club I co-founded for people who want to work in entertainment. We run speaker nights, fashion shows and a case competition that drew 100+ students, backed by Bell, Live Nation and Paramount.</p>
-        <p class="stack">Co-founder, incoming president</p>
-        <a class="btn" data-link="club" target="_blank" rel="noopener">See the events</a>
+        <p>Co-founded a student club focused on careers in entertainment. Lead 6 directors, secured $5,000+ in sponsorships and ran a case competition with 100+ competitors, sponsored by Bell, Live Nation and Paramount.</p>
+        <p class="stack">Co-Founder, Incoming President</p>
+        <a class="btn" data-link="club" target="_blank" rel="noopener">View club</a>
       </article>
     </div>
 
@@ -107,25 +107,25 @@
   </section>
 
   <section id="query" class="wrap">
-    <h2>Query my résumé</h2>
-    <p class="lead">SQL has been part of every job I’ve had lately, so here’s a real database with me in it. Pick a question or write your own.</p>
+    <h2>Query my resume</h2>
+    <p class="lead">SQLite database of my experience, projects and skills. Select a query or write your own.</p>
     <div class="console" data-console></div>
   </section>
 </main>
 
 <footer id="contact" class="wrap">
-  <h2>Say hello</h2>
-  <p class="lead">I’m looking for product, data and technology roles. Email is the fastest way to reach me.</p>
+  <h2>Contact</h2>
+  <p class="lead">Open to product, data and technology roles.</p>
   <button class="mail" type="button" data-copy-email>bham2783@mylaurier.ca</button>
   <div class="row">
     <a class="btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </footer>
 
 <dialog id="search" aria-label="Search the site">
-  <input id="search-input" type="text" placeholder="Jump to a section, open something, change the time" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-list">
+  <input id="search-input" type="text" placeholder="Search sections, links and actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-list">
   <ul id="search-list" role="listbox"></ul>
 </dialog>
 <div id="desktop" class="desktop" hidden></div>
