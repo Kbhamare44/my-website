@@ -179,7 +179,7 @@ dialog::backdrop{background:#06101acc}
 @media (max-width:560px){
   .hero-in{margin-top:5.5rem}
   .wrap,.hero-in,.clock{width:calc(100% - 2.25rem)}
-  .clock label{min-width:100%}
+  .clock{padding-bottom:2rem;gap:.2rem 1rem}.clock label{min-width:0;flex:1}.clock button{order:1}.clock input{order:2;flex:1 0 100%}
   .icons{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);left:.5rem;right:.5rem}
   .icons button{width:auto}
   .win{left:.5rem!important;width:calc(100vw - 1rem)!important;resize:none}
