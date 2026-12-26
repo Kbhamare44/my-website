@@ -25,9 +25,9 @@
     el('div', { className: 'when', textContent: j.when }),
     el('div', {}, el('h3', {}, j.company, el('small', { textContent: j.title })), el('p', { textContent: j.note })))));
 
-  // GitHub activity: shown only if real data comes back
+  // GitHub activity: real numbers only, and only once there are 200+ in a year
   fetch('/api/contributions').then(r => r.ok ? r.json() : Promise.reject()).then(({ total, days }) => {
-    if (!total) return; const lead = new Date(days[0][0] + 'T00:00Z').getUTCDay();
+    if (!total || total < 200) return; // a sparse graph says less than no graph const lead = new Date(days[0][0] + 'T00:00Z').getUTCDay();
     $('#commits-count').textContent = `${total.toLocaleString()} GitHub contributions in the past year`;
     const cells = $('#cells'); cells.setAttribute('aria-label', `${total} contributions in the past year`);
     for (let i = 0; i < lead; i++) cells.append(el('span')); days.forEach(([date, l]) => cells.append(el('i', { className: 'l' + l, title: date }))); $('#commits').hidden = false;
