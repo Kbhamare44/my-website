@@ -47,7 +47,7 @@
     cv.width = W * dpr; cv.height = H * dpr; horizon = Math.round(H * (W < 600 ? .8 : .765)); city.width = W * dpr; city.height = horizon * dpr; dirty = true;
   }
   const X = x => W < 700 ? (x - .5) * 1.75 * W + W * .42 : x * W;       // zoom into downtown on phones
-  const U = () => H * (W < 700 ? .42 : 1);
+  const U = () => H * (W < 700 ? .37 : 1);
 
   function drawCity(sky, night) {
     const u = U(), sx = W < 700 ? 1.75 : 1; cc.setTransform(dpr, 0, 0, dpr, 0, 0); cc.clearRect(0, 0, W, horizon);

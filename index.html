@@ -23,7 +23,9 @@
   <a class="bar-name" href="#top">Krish Bhamare</a>
   <nav aria-label="Sections">
     <a href="#work">Experience</a>
+    <a href="#athletics">Athletics</a>
     <a href="#projects">Projects</a>
+    <a href="#interests">Interests</a>
     <a href="#query">SQL</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -37,7 +39,8 @@
       <h1>Krish Bhamare</h1>
       <p>Joining <b>Sun Life</b> as a Digital Project Manager.</p>
       <p>Business, Data Analytics and Economics @ <b>Laurier</b>.</p>
-      <p>Built an AI research intelligence agent as a Product Strategy and Analytics Intern at <b>FanDuel</b>.</p>
+      <p>Ran intramural basketball and badminton at <b>Laurier Athletics</b>.</p>
+      <p>Built an AI research intelligence agent at <b>FanDuel</b>.</p>
       <p>Launched Salesforce training programs at <b>KPMG</b> and drove 70%+ adoption of a new AI sales tool at <b>Dayforce</b>.</p>
       <p>Built <b>Trending Eats</b>, a food-discovery app on the App Store.</p>
       <div class="hero-actions">
@@ -57,6 +60,28 @@
   <section id="work" class="wrap">
     <h2>Experience</h2>
     <ol class="line" id="line"></ol>
+  </section>
+
+  <section id="athletics" aria-labelledby="athletics-h">
+    <div class="wrap gym-head">
+      <div>
+        <h2 id="athletics-h">Laurier Athletics</h2>
+        <p class="lead">Basketball/Badminton Program Manager</p>
+        <p>May 2023 to December 2025</p>
+      </div>
+      <ul>
+        <li>Oversaw intramural basketball/badminton leagues for <b>100+ student athletes</b>, managing end-to-end logistics and <b>15+ referees</b></li>
+        <li>Introduced a <b>shared scorecard</b> filled out by referees to select players for the all-star game</li>
+      </ul>
+    </div>
+    <div class="wrap gym-bar">
+      <div class="seg" role="group" aria-label="Sport">
+        <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
+        <button type="button" data-sport="badminton" aria-pressed="false">Badminton</button>
+      </div>
+      <p id="gym-hint"></p>
+    </div>
+    <canvas id="gym" class="gym"></canvas>
   </section>
 
   <section id="projects" class="wrap">
@@ -111,6 +136,36 @@
     </figure>
   </section>
 
+  <section id="interests" class="wrap">
+    <h2>Interests</h2>
+    <ul class="lockers">
+      <li>
+        <button class="locker open" type="button" aria-expanded="true" aria-label="Basketball locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><g stroke="#5a2b0c" stroke-width="3" fill="none"><circle cx="60" cy="146" r="38" fill="#e8792b"/><path d="M22 146h76M60 108v76M33 119c16 15 16 39 0 54M87 119c-16 15-16 39 0 54"/></g><path d="M22 41c2-14 12-18 22-16l22 9c10 3 26 1 27 7z" fill="#fbf8ff"/><path d="M22 41h71" stroke="#f5b325" stroke-width="5"/></svg></span><span class="door"><i></i><b>Basketball</b><em></em></span></button>
+        <h3>Basketball</h3>
+        <p>Built LineupFit, an NBA lineup simulator that scores positional balance and on-court chemistry</p>
+        <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open LineupFit</a>
+      </li>
+      <li>
+        <button class="locker" type="button" aria-expanded="false" aria-label="Badminton locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><g fill="none" stroke-linecap="round"><path d="M72 128 52 184" stroke="#fbf8ff" stroke-width="5"/><path d="M58 167l-6 17" stroke="#f5b325" stroke-width="9"/><ellipse cx="83" cy="94" rx="22" ry="33" transform="rotate(20 83 94)" stroke="#f5b325" stroke-width="5" fill="#ffffff1c"/><path d="M70 72l24 46M84 64l16 40M66 92l22 28M100 74l-34 18M103 90l-34 20M96 106l-22 12" stroke="#ffffff99" stroke-width="1.4"/></g><path d="M24 150l-9 28h30l-9-28z" fill="#fbf8ff"/><path d="M27 150l-4 28M33 150l4 28M18 168h24" stroke="#c9b8ea" stroke-width="1.5"/><path d="M22 151a8 8 0 0 1 16 0z" fill="#f5b325"/><rect x="30" y="20" width="60" height="23" rx="6" fill="#c4202b"/><path d="M42 20v23M78 20v23" stroke="#fff" stroke-width="4"/></svg></span><span class="door"><i></i><b>Badminton</b><em></em></span></button>
+        <h3>Badminton</h3>
+        <p>Managed the intramural badminton league at Laurier Athletics</p>
+        <button class="btn" type="button" data-play="badminton">Play a rally</button>
+      </li>
+      <li>
+        <button class="locker" type="button" aria-expanded="false" aria-label="Food locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><path d="M18 132h84c0 28-16 44-42 44s-42-16-42-44z" fill="#c4202b"/><path d="M40 176h40v8H40z" fill="#a31a24"/><path d="M18 132h84" stroke="#fbf8ff" stroke-width="6" stroke-linecap="round"/><path d="M28 130c2-16 14-14 14-4 0-18 18-18 18-2 2-16 18-14 18 0 4-10 14-8 14 6" fill="none" stroke="#f5d08a" stroke-width="7" stroke-linecap="round"/><path d="M66 126 104 72M76 128l36-48" stroke="#d9a262" stroke-width="5" stroke-linecap="round"/><path d="M36 100c-6-8 6-12 0-20M54 96c-6-8 6-12 0-20" stroke="#ffffff80" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 41c-10-11-14-16-14-22a14 14 0 0 1 28 0c0 6-4 11-14 22z" fill="#f3774d"/><circle cx="60" cy="19" r="5" fill="#fff"/></svg></span><span class="door"><i></i><b>Food</b><em></em></span></button>
+        <h3>Food</h3>
+        <p>Built Trending Eats to turn TikTok recommendations into verified restaurant listings</p>
+        <a class="btn" href="#projects">View Trending Eats</a>
+      </li>
+      <li>
+        <button class="locker" type="button" aria-expanded="false" aria-label="Live events locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><path d="M60 126v52" stroke="#c9b8ea" stroke-width="5"/><path d="M34 182h52" stroke="#c9b8ea" stroke-width="7" stroke-linecap="round"/><path d="M52 122h16l-3 24H55z" fill="#1c1722"/><circle cx="60" cy="100" r="23" fill="#d8d2e4"/><path d="M39 92h42M37 102h46M41 112h38M50 79v42M60 77v46M70 79v42" stroke="#8c82a3" stroke-width="2"/><path d="M38 105h44" stroke="#f5b325" stroke-width="5"/><g transform="rotate(-7 60 28)"><path d="M22 15h76v9a5 5 0 0 0 0 10v9H22v-9a5 5 0 0 0 0-10z" fill="#f5b325"/><path d="M78 17v24" stroke="#1b0a38" stroke-width="2" stroke-dasharray="3 4"/><path d="M32 25h36M32 33h24" stroke="#1b0a38" stroke-width="3"/></g></svg></span><span class="door"><i></i><b>Live events</b><em></em></span></button>
+        <h3>Live events</h3>
+        <p>Co-founded Business Entertainment Laurier, the club behind fashion shows, live music events and speaker series</p>
+        <a class="btn" data-link="club" target="_blank" rel="noopener">View club</a>
+      </li>
+    </ul>
+  </section>
+
   <section id="skills" class="wrap">
     <h2>Technical Skills</h2>
     <dl>
@@ -148,6 +203,7 @@
 <script src="content.js"></script>
 <script src="scene.js"></script>
 <script src="app.js"></script>
+<script src="gym.js"></script>
 <script src="desktop.js"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@ My personal site. Plain HTML, CSS and JavaScript with no build step.
   Paste the App Store link into `links.appStore` and its button appears.
 - `scene.js` draws Toronto from the lake and follows the real sunrise and sunset.
 - `app.js` runs the page, search (Ctrl/Cmd K) and the SQL console (SQLite in the browser, via sql.js).
-- `desktop.js` is desktop mode and the free-throw game.
+- `gym.js` is the Laurier Athletics gym: a free-throw meter, a badminton rally and the lockers.
+- `desktop.js` is desktop mode.
 - `api/contributions.js` reads public GitHub activity. The graph appears once it passes 200 contributions in a year.
 - `assets/Krish-Bhamare-Resume.pdf` is the public résumé (no phone number).
 

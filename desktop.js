@@ -1,4 +1,4 @@
-/* Desktop mode: the same site as windows you can drag around, plus a free-throw game. */
+/* Desktop mode: the same site as windows you can drag around, plus the gym. */
 (() => {
   const D = window.KRISH, { $, $$, el } = UI, root = $('#desktop'); let z = 10, built = false, opener, timer;
   const icon = (bg, path) => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${bg}"/>${path}</svg>`, s = 'fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
@@ -7,7 +7,7 @@
     query: { name: 'SQL', w: 640, h: 470, x: 330, y: 90, svg: icon('#0b1622', `<ellipse cx="24" cy="13" rx="12" ry="5" ${s}/><path d="M12 13v22c0 3 5 5 12 5s12-2 12-5V13M12 24c0 3 5 5 12 5s12-2 12-5" ${s}/>`), body: w => { const b = el('div', { className: 'console' }); UI.console(b)(); return b; } },
     eats: { name: 'Trending Eats', w: 640, h: 500, x: 240, y: 60, svg: icon('#f3774d', `<path d="M24 40s12-11 12-20a12 12 0 0 0-24 0c0 9 12 20 12 20z" ${s}/><circle cx="24" cy="20" r="4" ${s}/>`), body: () => el('div', { className: 'strip' }, ...[['map', 'Map of viral spots'], ['feed', 'Ranked feed'], ['reviews', 'Restaurant page with a TikTok review']].map(([f, a]) => el('img', { src: `assets/img/eats-${f}.webp`, alt: a }))) },
     resume: { name: 'Resume', w: 640, h: 560, x: 380, y: 30, svg: icon('#2d6a9f', `<path d="M14 8h14l8 8v24H14zM28 8v8h8M20 25h10M20 32h10" ${s}/>`), body: () => matchMedia('(max-width:560px)').matches ? el('div', { className: 'pad' }, el('p', { textContent: 'Opens as a PDF in a new tab.' }), el('a', { className: 'btn btn-main', href: D.resume, target: '_blank', rel: 'noopener', textContent: 'Open resume' })) : el('iframe', { src: D.resume + '#view=FitH', title: 'Resume' }) },
-    hoops: { name: 'Free throws', w: 560, h: 440, x: 460, y: 120, svg: icon('#d9812e', `<circle cx="24" cy="24" r="14" ${s}/><path d="M10 24h28M24 10v28M14 14c6 6 6 14 0 20M34 14c-6 6-6 14 0 20" ${s} stroke-width="2.4"/>`), body: hoops }
+    gym: { name: 'Gym', w: 600, h: 500, x: 460, y: 120, svg: icon('#d9812e', `<circle cx="24" cy="24" r="14" ${s}/><path d="M10 24h28M24 10v28M14 14c6 6 6 14 0 20M34 14c-6 6-6 14 0 20" ${s} stroke-width="2.4"/>`), body: gym }
   };
 
   function show(id) {
@@ -20,28 +20,7 @@
   }
   function raise(w) { w.style.zIndex = ++z; $$('.win', root).forEach(n => n.classList.toggle('top', n === w)); }
 
-  function hoops(app) {
-    const c = el('canvas', { className: 'game', tabIndex: 0 }), g = c.getContext('2d'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Free throw game. Drag back from the ball and release, or press space.');
-    let W, H, ball, drag, made = 0, streak = 0, best = 0, msg = 'Drag back from the ball and release', raf, prev = 0; const G = 1500;
-    const hoop = () => ({ x: W * .8, y: H * .36, r: 25 }), reset = () => ball = { x: W * .2, y: H * .74, vx: 0, vy: 0, on: false, a: 0, hit: false };
-    const fit = () => { const r = c.getBoundingClientRect(); if (!r.width) return; const d = devicePixelRatio || 1; W = r.width; H = r.height; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); reset(); };
-    const shoot = (vx, vy) => { ball.vx = vx; ball.vy = vy; ball.on = true; msg = ''; };
-    const pos = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    c.onpointerdown = e => { if (ball.on) return; drag = pos(e); drag.sx = drag.x; drag.sy = drag.y; c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (drag) Object.assign(drag, pos(e)); };
-    c.onpointerup = () => { if (!drag) return; const dx = drag.sx - drag.x, dy = drag.sy - drag.y; drag = null; if (Math.hypot(dx, dy) > 12) shoot(dx * 6, dy * 6); }; c.onpointercancel = () => drag = null;
-    c.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); if (ball.on) return; const h = hoop(), t = 1.02 + (Math.random() - .5) * .05; shoot((h.x - ball.x) / t, (h.y - ball.y) / t - G * t / 2); } };
-    function step(dt) { const h = hoop(), b = ball, py = b.y; b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt * .02; const bx = h.x + h.r + 10; if (b.x + 13 > bx && b.x < bx + 14 && b.y > h.y - 74 && b.y < h.y + 14 && b.vx > 0) { b.x = bx - 13; b.vx *= -.5; }
-      for (const rx of [h.x - h.r, h.x + h.r]) { const dx = b.x - rx, dy = b.y - h.y, d = Math.hypot(dx, dy); if (d < 14 && !b.hit) { const nx = dx / d, ny = dy / d, v = b.vx * nx + b.vy * ny; if (v < 0) { b.vx -= 1.5 * v * nx; b.vy -= 1.5 * v * ny; b.x = rx + nx * 14; b.y = h.y + ny * 14; } } }
-      if (!b.hit && b.vy > 0 && py <= h.y && b.y > h.y && Math.abs(b.x - h.x) < h.r - 5) { b.hit = true; made++; streak++; best = Math.max(best, streak); msg = streak > 2 ? streak + ' in a row' : 'Made'; b.vx *= .3; }
-      if (b.y > H + 40 || b.x > W + 60 || b.x < -60) { if (!b.hit) { streak = 0; msg = 'Missed'; } reset(); } }
-    function paint() { const h = hoop(), night = document.documentElement.dataset.theme === 'night'; g.fillStyle = night ? '#1a2c40' : '#dfe8ee'; g.fillRect(0, 0, W, H); g.fillStyle = night ? '#5f3d22' : '#d3a26b'; g.fillRect(0, H * .84, W, H * .16); const ink = night ? '#e6eef4' : '#10202d';
-      g.fillStyle = ink; g.fillRect(h.x + h.r + 26, h.y - 30, 7, H * .84 - h.y + 30); g.fillRect(h.x + h.r + 14, h.y - 14, 16, 5); g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 2; g.fillRect(h.x + h.r + 10, h.y - 74, 7, 86); g.strokeRect(h.x + h.r + 10, h.y - 74, 7, 86);
-      const bx = b => { g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.fillStyle = '#e07b2c'; g.beginPath(); g.arc(0, 0, 14, 0, 7); g.fill(); g.strokeStyle = '#5a2b0c'; g.lineWidth = 1.6; g.stroke(); g.beginPath(); g.moveTo(-14, 0); g.lineTo(14, 0); g.moveTo(0, -14); g.lineTo(0, 14); g.stroke(); g.beginPath(); g.arc(-16, 0, 11, -.95, .95); g.moveTo(9.6, -9); g.arc(16, 0, 11, Math.PI + .95, Math.PI - .95, true); g.stroke(); g.restore(); };
-      if (drag) { const vx = (drag.sx - drag.x) * 6, vy = (drag.sy - drag.y) * 6; g.fillStyle = ink; for (let i = 1; i < 9; i++) { const t = i * .055; g.globalAlpha = 1 - i / 10; g.beginPath(); g.arc(ball.x + vx * t, ball.y + vy * t + G * t * t / 2, 3, 0, 7); g.fill(); } g.globalAlpha = 1; }
-      bx(ball); g.strokeStyle = night ? '#ffffffaa' : '#ffffff'; g.lineWidth = 1.6; g.beginPath(); for (let i = 0; i <= 5; i++) { g.moveTo(h.x - h.r + i * h.r * .4, h.y); g.lineTo(h.x - h.r * .55 + i * h.r * .22, h.y + 34); } g.stroke(); g.strokeStyle = '#c4202b'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(h.x - h.r, h.y); g.lineTo(h.x + h.r, h.y); g.stroke();
-      g.fillStyle = ink; g.font = '600 24px Jost, sans-serif'; g.fillText(`${made} made`, 18, 34); g.font = '500 16px "Public Sans", sans-serif'; g.fillText(best > 1 ? `Best streak ${best}` : '', 18, 58); g.fillText(msg, 18, H - 18); }
-    const loop = t => { const dt = Math.min(.033, (t - prev) / 1000 || 0); prev = t; if (W) { if (ball.on) { step(dt / 2); if (ball.on) step(dt / 2); } paint(); } raf = requestAnimationFrame(loop); }; const ro = new ResizeObserver(fit); ro.observe(c); raf = requestAnimationFrame(loop); app.stop = () => { cancelAnimationFrame(raf); ro.disconnect(); }; return c;
-  }
+  function gym(app) { const c = el('canvas', { className: 'gym' }), g = UI.gym(c), tabs = ['basketball', 'badminton'].map((n, i) => el('button', { type: 'button', textContent: i ? 'Badminton' : 'Basketball', onclick() { g.set(n); tabs.forEach(t => t.setAttribute('aria-pressed', t === this)); } })); tabs.forEach((t, i) => t.setAttribute('aria-pressed', !i)); app.stop = g.stop; return el('div', { className: 'gym-win' }, el('div', { className: 'seg' }, ...tabs), c); }
 
   function build() {
     const icons = el('div', { className: 'icons' }, ...Object.entries(apps).map(([id, a]) => { const b = el('button', { type: 'button', onclick: () => show(id) }); b.innerHTML = a.svg; b.append(a.name); return b; }));
