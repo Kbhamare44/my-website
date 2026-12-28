@@ -7,32 +7,33 @@ window.KRISH = {
     github: 'https://github.com/Kbhamare44',
     linkedin: 'https://www.linkedin.com/in/kb009/',
     club: 'https://www.instagram.com/belaurier/',
+    insider: 'https://www.instagram.com/belaurier/p/DfAIn4Rpnnq/', junos: 'https://www.instagram.com/belaurier/p/Dfp-RcYoJn6/', fashion: 'https://www.instagram.com/belaurier/p/DVZZxbgAelH/',
     pipeline: 'https://github.com/Kbhamare44/trending-eats-Pipeline',
     lineup: 'https://ultimate-lineup.onrender.com/',
     appStore: '' // paste the App Store link here and a button appears by itself
   },
   // One line per job on the page. `more` is the full version, merged from every resume.
   work: [
-    { company: 'Sun Life', role: 'Digital Project Manager, from January 2027', next: true, demo: 'sign',
+    { company: 'Sun Life', when: 'From January 2027', tags: ["Digital signage", "Governance", "Data reporting"], role: 'Digital Project Manager', next: true, demo: 'sign',
       line: 'Joining to run digital signage and real estate technology projects.',
       more: [
         ['The role', ['Corporate Real Estate, Value Realization Office, in Toronto', 'Covers digital signage, corporate real estate technology, data reporting, governance and process improvement, with stakeholders across the business']]
       ] },
-    { company: 'FanDuel', role: 'Product Strategy and Analytics Intern, summer 2026', demo: 'agent',
+    { company: 'FanDuel', when: 'Summer 2026', tags: ["Databricks SQL", "Claude Code", "Copilot Studio", "Excel"], role: 'Product Strategy and Analytics Intern', demo: 'agent',
       line: 'Built an AI agent in Slack that answers promotion questions and cites a source for every number.',
       more: [
         ['AI agent', ['Built with **Claude Code** and **Copilot Studio** to support promotion planning, with **4 tools**: vision-model search of competitor screenshots, a third-party market data API, read-only queries on internal results and chart generation', 'Wrote reusable agent skills that compare competitor offers, score each promotion on **net revenue after cost** and hold the metric definitions', 'Added an **orchestration layer** that picks the right tools for each question, cites a source and date for every number and labels estimates separately']],
         ['Promotion profitability', ['Defined promotional cost and GGR metrics with Finance, then built the weekly **Databricks SQL** report that joins wager and bonus transactions', 'Commercial used it to adjust offers and Finance used it to track spend against budget', 'Fixed a join that **double-counted GGR** by aggregating both tables to promotion level first, and added validation checks to catch errors']],
         ['Daily reporting', ['Owned daily reporting for **Ontario and Alberta** to a **100+ member** Slack channel, covering handle, GGR and retention through the World Cup, Wimbledon, MLB and F1', 'Stood up Alberta reporting from go-live and found its margin was driven by an **8x higher bonus-bet mix** than Ontario, which moved leadership to net gaming revenue (NGR) as the main measure of market health']]
       ] },
-    { company: 'KPMG', role: 'Technology Management Consultant Intern, winter 2026', demo: 'cutoff',
+    { company: 'KPMG', when: 'Winter 2026', tags: ["Oracle Fusion", "Salesforce", "SQL", "Power Automate", "UAT"], role: 'Technology Management Consultant Intern', demo: 'cutoff',
       line: 'Found out why supply orders kept going missing, and cut overdue project deliverables by 20%.',
       more: [
         ['Oracle Fusion', ['Traced the missing orders to a processing cutoff in the Supply Chain module using **SQL**, set up a daily **BI Publisher** exception report that emails late orders to the supply chain team, and walked them through the cutoff rules in a short deck', 'Completed source-to-target mapping for the **Oracle Fusion Financials** implementation at a large hospital network, moving legacy finance data and validating records in UAT, with **15+ data discrepancies** flagged before go-live']],
         ['Salesforce', ['Coordinated **4 workstreams** on a Salesforce implementation, managing the roadmap, execution plan and requirements backlog with consultants and client stakeholders', 'Designed and ran a **Delivery Effectiveness Program** that used project KPIs to find process gaps and cut overdue deliverables by **20%**', 'Launched **3 client training programs** on Salesforce workflows and Agile delivery for Finance, Technology and Leadership']],
         ['Automation', ['Automated bid reporting in **Power Automate**, combining separate project plan files into one tracker of weekly submissions by deal type and industry', 'Added automatic alerts for the team and documentation so others could maintain it after handover']]
       ] },
-    { company: 'Dayforce', role: 'Two internships, 2025', demo: 'hours',
+    { company: 'Dayforce', when: '2025', tags: ["Power BI", "Salesforce", "Change management"], role: 'Product Consultant Intern, Global Innovations Intern', demo: 'hours',
       line: 'Got a new AI sales tool to 70%+ adoption in its first month, and replaced 20+ hours a month of manual reporting.',
       more: [
         ['Product Consultant Intern, August to December', ['Partnered with Product, Engineering and Sales to turn customer needs and operational data into product solutions', 'Produced **50+ customer-facing deliverables**, including PRDs, white papers, strategic playbooks and conference material']],
@@ -65,6 +66,6 @@ window.KRISH = {
     { ask: 'Work experience', sql: "SELECT company, title, started, months\nFROM jobs\nORDER BY started DESC;" },
     { ask: 'AI projects', sql: "SELECT name, what, stack\nFROM projects\nWHERE ai = 1;" },
     { ask: 'Tools by category', sql: "SELECT kind, group_concat(name) AS tools\nFROM skills\nGROUP BY kind\nORDER BY count(*) DESC;" },
-    { ask: 'Months by company', sql: "SELECT company, SUM(months) AS months,\n       COUNT(*) AS roles\nFROM jobs\nWHERE months IS NOT NULL\nGROUP BY company\nORDER BY months DESC;" }
+    { ask: 'Best years for the stock strategy', sql: "SELECT h.year, h.pct AS high, l.pct AS low,\n       round(h.pct - l.pct, 1) AS gap\nFROM returns h\nJOIN returns l ON l.year = h.year\n  AND l.portfolio = 'low'\nWHERE h.portfolio = 'high'\nORDER BY gap DESC\nLIMIT 5;" }
   ]
 };

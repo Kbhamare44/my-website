@@ -108,12 +108,9 @@ UI.gym = (c, first = 'basketball') => {
   api.set(first); return api;
 };
 
-// The gym on the page, and the lockers
+// The gym on the page
 (() => {
   const { $, $$ } = UI, gym = UI.gym($('#gym')), tabs = $$('[data-sport]'), hint = { basketball: 'Hold to shoot, release in the gold.', badminton: 'Tap to swing as the ring closes.' };
   const pick = s => { gym.set(s); tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.sport === s)); $('#gym-hint').textContent = hint[s]; };
   tabs.forEach(t => t.onclick = () => pick(t.dataset.sport)); pick('basketball'); UI.court = gym;
-  UI.play = s => { pick(s); $('.gym-bar').scrollIntoView(); $('#gym').focus({ preventScroll: true }); };
-  $$('[data-play]').forEach(b => b.onclick = () => UI.play(b.dataset.play));
-  $$('.locker').forEach(l => l.onclick = () => l.setAttribute('aria-expanded', l.classList.toggle('open')));
 })();

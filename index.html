@@ -1,200 +1,199 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krish Bhamare</title>
-<meta name="description" content="Product, data and AI. Incoming Digital Project Manager at Sun Life. Previously at FanDuel, KPMG and Dayforce.">
+<meta name="description" content="Business student at Laurier building AI agents, SQL reports and apps. Starting at Sun Life. Previously at FanDuel, KPMG and Dayforce.">
 <meta property="og:title" content="Krish Bhamare">
 <meta property="og:description" content="Product, data and AI. Previously at FanDuel, KPMG and Dayforce.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krishbhamare.vercel.app/">
 <meta property="og:image" content="https://krishbhamare.vercel.app/assets/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1a2a">
+<meta name="theme-color" content="#f3f0e8">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#eats">Skip to projects</a>
 
-<header class="bar">
-  <a class="bar-name" href="#top">Krish Bhamare</a>
-  <nav aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#athletics">Athletics</a>
-    <a href="#projects">Projects</a>
-    <a href="#interests">Interests</a>
-    <a href="#query">SQL</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="search-open" type="button" data-open-search><span>Search</span><kbd data-mod>Ctrl K</kbd></button>
-</header>
+<header class="mast wrap">
+  <h1>Krish Bhamare</h1>
+  <p class="role">Business student at Laurier. Product, data and AI.</p>
+  <p class="mono">Toronto, Ontario</p>
+  <div class="row">
+    <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="btn" type="button" data-copy-email>Copy email</button>
+    <button class="btn" type="button" data-open-search>Search <kbd data-mod>Ctrl K</kbd></button>
+  </div>
 
-<main id="top">
-  <section class="hero" aria-label="Introduction">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="hero-in">
-      <h1><span>Krish</span> <span>Bhamare</span></h1>
-      <p class="hero-line">Business student at Laurier building AI agents, dashboards and a food app.</p>
-      <p>Starting at <b>Sun Life</b> in January. Previously <b>FanDuel</b>, <b>KPMG</b> and <b>Dayforce</b>.</p>
-      <div class="hero-actions">
-        <button class="btn btn-main" type="button" data-open-desktop>Open desktop</button>
-        <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+  <section class="os" aria-label="KrishOS">
+    <div class="os-bar"><b>KrishOS</b><output id="clock-text">Toronto</output></div>
+    <div class="os-screen">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="os-icons" id="os-icons"></div>
+      <div class="os-go">
+        <button class="btn btn-main" type="button" data-open-desktop>Launch desktop</button>
+      </div>
+      <div class="clock">
+        <input id="time" type="range" min="0" max="1439" step="1" aria-label="Time of day in Toronto">
+        <button id="now" type="button" hidden>Back to now</button>
       </div>
     </div>
-    <div class="clock">
-      <label for="time"><output id="clock-text">Toronto</output></label>
-      <input id="time" type="range" min="0" max="1439" step="1" aria-label="Time of day in the skyline">
-      <button id="now" type="button" hidden>Back to now</button>
+  </section>
+</header>
+
+<main class="wrap">
+  <section id="focus" class="split">
+    <h2>Product, data and AI</h2>
+    <div>
+      <p class="big">I like building things. At FanDuel, KPMG and Dayforce that meant AI agents, SQL reports and automations. Outside of work it is a food app.</p>
+      <p>Starting at Sun Life in January as a Digital Project Manager. Studying business at the Lazaridis School, Wilfrid Laurier University.</p>
+      <ul class="tags"><li>Product management</li><li>Data analytics</li><li>AI agents</li><li>SQL</li><li>Python</li><li>Enterprise systems</li></ul>
     </div>
   </section>
 
-  <section id="work" class="wrap">
-    <h2>Work</h2>
+  <section id="eats">
+    <article class="card feature">
+      <div class="feature-text">
+        <h2>Trending Eats</h2>
+        <p class="big">Turns the food videos on your TikTok into real restaurants you can go to.</p>
+        <ul class="tags"><li>React Native</li><li>Express</li><li>PostgreSQL</li><li>Gemini</li><li>Google Places</li></ul>
+        <div class="row">
+          <a class="btn btn-main" data-link="appStore" target="_blank" rel="noopener" hidden>App Store</a>
+          <a class="btn" data-link="pipeline" target="_blank" rel="noopener">Pipeline code</a>
+        </div>
+        <details><summary>Decisions behind it</summary>
+          <ul>
+            <li>Took the app from idea to <b>App Store</b> release, building the mobile client, REST API, database and AI pipeline</li>
+            <li>Chose community submissions over scraping at launch, and designed a trending score based on saves and post age</li>
+            <li>Intake, communicator and optimization agents coordinate the processing and rank recommendations</li>
+            <li>The Express API adds row-level security and proximity search</li>
+          </ul>
+        </details>
+      </div>
+      <div class="phones">
+        <img src="assets/img/eats-map.webp" width="600" height="1298" alt="Trending Eats map with pins for viral food spots">
+        <img src="assets/img/eats-reviews.webp" width="600" height="1298" alt="Trending Eats restaurant page with a TikTok review">
+        <img src="assets/img/eats-feed.webp" width="600" height="1298" alt="Trending Eats feed of ranked restaurants">
+      </div>
+      <div class="pipe" id="pipe"></div>
+    </article>
+  </section>
+
+  <section id="work">
+    <h2>Experience</h2>
     <ol class="line" id="line"></ol>
   </section>
 
-  <section id="athletics" aria-labelledby="athletics-h">
-    <div class="wrap gym-head">
-      <div>
-        <h2 id="athletics-h">Laurier Athletics</h2>
-        <p class="lead">Basketball/Badminton Program Manager</p>
-        <p>May 2023 to December 2025</p>
-      </div>
-      <div>
-        <p class="big">Ran intramural basketball and badminton for 100+ student athletes, with 15+ referees.</p>
-        <details><summary>More on Laurier Athletics</summary>
-          <ul>
-            <li>Managed end-to-end logistics for both leagues</li>
-            <li>Introduced a <b>shared scorecard</b> filled out by referees to select players for the all-star game</li>
-          </ul>
-        </details>
-      </div>
-    </div>
-    <div class="wrap gym-bar">
-      <div class="seg" role="group" aria-label="Sport">
-        <button type="button" data-sport="basketball" aria-pressed="true">Basketball</button>
-        <button type="button" data-sport="badminton" aria-pressed="false">Badminton</button>
-      </div>
-      <p id="gym-hint"></p>
-    </div>
-    <canvas id="gym" class="gym"></canvas>
-  </section>
-
-  <section id="projects" class="wrap">
-    <h2>Projects</h2>
-    <article class="eats">
-      <div class="eats-text">
-        <h3>Trending Eats</h3>
-        <p class="big">Turns the food videos on your TikTok into real restaurants you can go to.</p>
-        <details><summary>How it works</summary>
-          <ul>
-            <li>Took the app from idea to <b>App Store</b> release, building the mobile client, REST API, database and AI pipeline</li>
-            <li>The pipeline reads TikTok captions, extracts restaurant details with <b>Gemini</b>, verifies each place with <b>Google Places</b> and loads the valid ones into PostgreSQL</li>
-            <li>A multi-agent system with intake, communicator and optimization agents coordinates the processing and ranks recommendations</li>
-            <li>Chose community submissions over scraping at launch, and designed a trending score based on saves and post age</li>
-            <li>The Express API adds row-level security and proximity search</li>
-          </ul>
-          <p class="stack">React Native (Expo), Express, Next.js, PostgreSQL, Gemini, Google Places</p>
-        </details>
-        <div class="row">
-          <a class="btn btn-main" data-link="appStore" target="_blank" rel="noopener" hidden>View on the App Store</a>
-          <a class="btn" data-link="pipeline" target="_blank" rel="noopener">View pipeline code</a>
-        </div>
-      </div>
-      <div class="phones">
-        <img src="assets/img/eats-map.webp" width="600" height="1298" alt="Trending Eats map with pins for viral food spots" loading="lazy">
-        <img src="assets/img/eats-feed.webp" width="600" height="1298" alt="Trending Eats feed of ranked restaurants" loading="lazy">
-        <img src="assets/img/eats-reviews.webp" width="600" height="1298" alt="Trending Eats restaurant page with a TikTok review" loading="lazy">
-      </div>
-    </article>
-
-    <div class="pair">
-      <article>
-        <a class="shot" data-link="lineup" target="_blank" rel="noopener"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="grid3">
+      <article class="card">
+        <a class="pic pic-chart" href="#stocks" aria-label="Gross profitability results"><svg id="mini" viewBox="0 0 320 150" aria-hidden="true"></svg></a>
+        <h3>Gross profitability strategy</h3>
+        <p>Do more profitable companies make better stocks? Tested on 14 years of US data.</p>
+        <ul class="tags"><li>SQL</li><li>Deepnote</li><li>Power BI</li></ul>
+        <a class="btn" href="#stocks">See the results</a>
+      </article>
+      <article class="card">
+        <a class="pic" data-link="lineup" target="_blank" rel="noopener" aria-label="LineupFit"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
         <h3>LineupFit</h3>
-        <p class="big">Spin an NBA team, pick a player, repeat five times. See if your five fit together.</p>
-        <details><summary>How it works</summary>
-          <ul>
-            <li>Scores each lineup on positional balance and historical on-court chemistry</li>
-            <li><b>Flask/Python</b> backend, <b>JavaScript</b> frontend with interactive player cards</li>
-          </ul>
-        </details>
+        <p>Spin an NBA team, pick a player, repeat five times. Scores your five on positional balance and on-court chemistry.</p>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>JavaScript</li></ul>
         <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open demo</a>
       </article>
-      <article>
-        <a class="shot" data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-event.webp" width="800" height="450" alt="A full lecture hall at a Business Entertainment Laurier speaker event" loading="lazy"></a>
-        <h3>Business Entertainment Laurier</h3>
-        <p class="big">Co-founded the club behind fashion shows, live music and speaker nights at Laurier.</p>
-        <details><summary>More on the club</summary>
-          <ul>
-            <li>Incoming President, leading a <b>team of 6</b> directors. Former VP of Corporate Relations</li>
-            <li>Secured <b>$5,000+</b> in sponsorships from small businesses and corporate partners</li>
-            <li>Ran the first case competition with <b>100+ competitors</b>, sponsored by Bell, Live Nation and Paramount</li>
-          </ul>
-        </details>
-        <a class="btn" data-link="club" target="_blank" rel="noopener">View club</a>
+      <article class="card">
+        <a class="pic pic-sql" href="#query" aria-label="SQL playground"><code><b>SELECT</b> company, title<br><b>FROM</b> jobs<br><b>ORDER BY</b> started <b>DESC</b>;</code></a>
+        <h3>SQL resume</h3>
+        <p>My experience, projects and stock results as a database you can query in the browser.</p>
+        <ul class="tags"><li>SQLite</li><li>JavaScript</li></ul>
+        <a class="btn" href="#query">Run a query</a>
       </article>
     </div>
-
-    <p class="also"><b>Also built:</b> Gross Profitability Stock Strategy, a group project testing a stock strategy with CTEs and window functions in SQL, with returns and risk shown in Power BI.</p>
-
-    <figure class="commits" id="commits" hidden>
-      <figcaption><span id="commits-count"></span> <a data-link="github" target="_blank" rel="noopener">@Kbhamare44</a></figcaption>
-      <div class="cells" id="cells" role="img"></div>
-    </figure>
   </section>
 
-  <section id="interests" class="wrap">
-    <h2>Interests</h2>
-    <ul class="lockers">
-      <li>
-        <button class="locker open" type="button" aria-expanded="true" aria-label="Basketball locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><g stroke="#5a2b0c" stroke-width="3" fill="none"><circle cx="60" cy="146" r="38" fill="#e8792b"/><path d="M22 146h76M60 108v76M33 119c16 15 16 39 0 54M87 119c-16 15-16 39 0 54"/></g><path d="M22 41c2-14 12-18 22-16l22 9c10 3 26 1 27 7z" fill="#fbf8ff"/><path d="M22 41h71" stroke="#f5b325" stroke-width="5"/></svg></span><span class="door"><i></i><b>Basketball</b><em></em></span></button>
-        <h3>Basketball</h3>
-        <p>Built LineupFit, an NBA lineup simulator that scores positional balance and on-court chemistry</p>
-        <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open LineupFit</a>
-      </li>
-      <li>
-        <button class="locker" type="button" aria-expanded="false" aria-label="Badminton locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><g fill="none" stroke-linecap="round"><path d="M72 128 52 184" stroke="#fbf8ff" stroke-width="5"/><path d="M58 167l-6 17" stroke="#f5b325" stroke-width="9"/><ellipse cx="83" cy="94" rx="22" ry="33" transform="rotate(20 83 94)" stroke="#f5b325" stroke-width="5" fill="#ffffff1c"/><path d="M70 72l24 46M84 64l16 40M66 92l22 28M100 74l-34 18M103 90l-34 20M96 106l-22 12" stroke="#ffffff99" stroke-width="1.4"/></g><path d="M24 150l-9 28h30l-9-28z" fill="#fbf8ff"/><path d="M27 150l-4 28M33 150l4 28M18 168h24" stroke="#c9b8ea" stroke-width="1.5"/><path d="M22 151a8 8 0 0 1 16 0z" fill="#f5b325"/><rect x="30" y="20" width="60" height="23" rx="6" fill="#c4202b"/><path d="M42 20v23M78 20v23" stroke="#fff" stroke-width="4"/></svg></span><span class="door"><i></i><b>Badminton</b><em></em></span></button>
-        <h3>Badminton</h3>
-        <p>Managed the intramural badminton league at Laurier Athletics</p>
-        <button class="btn" type="button" data-play="badminton">Play a rally</button>
-      </li>
-      <li>
-        <button class="locker" type="button" aria-expanded="false" aria-label="Food locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><path d="M18 132h84c0 28-16 44-42 44s-42-16-42-44z" fill="#c4202b"/><path d="M40 176h40v8H40z" fill="#a31a24"/><path d="M18 132h84" stroke="#fbf8ff" stroke-width="6" stroke-linecap="round"/><path d="M28 130c2-16 14-14 14-4 0-18 18-18 18-2 2-16 18-14 18 0 4-10 14-8 14 6" fill="none" stroke="#f5d08a" stroke-width="7" stroke-linecap="round"/><path d="M66 126 104 72M76 128l36-48" stroke="#d9a262" stroke-width="5" stroke-linecap="round"/><path d="M36 100c-6-8 6-12 0-20M54 96c-6-8 6-12 0-20" stroke="#ffffff80" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 41c-10-11-14-16-14-22a14 14 0 0 1 28 0c0 6-4 11-14 22z" fill="#f3774d"/><circle cx="60" cy="19" r="5" fill="#fff"/></svg></span><span class="door"><i></i><b>Food</b><em></em></span></button>
-        <h3>Food</h3>
-        <p>Built Trending Eats to turn TikTok recommendations into verified restaurant listings</p>
-        <a class="btn" href="#projects">View Trending Eats</a>
-      </li>
-      <li>
-        <button class="locker" type="button" aria-expanded="false" aria-label="Live events locker"><span class="in"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M0 46h120" stroke="#6b45b3" stroke-width="5"/><path d="M60 126v52" stroke="#c9b8ea" stroke-width="5"/><path d="M34 182h52" stroke="#c9b8ea" stroke-width="7" stroke-linecap="round"/><path d="M52 122h16l-3 24H55z" fill="#1c1722"/><circle cx="60" cy="100" r="23" fill="#d8d2e4"/><path d="M39 92h42M37 102h46M41 112h38M50 79v42M60 77v46M70 79v42" stroke="#8c82a3" stroke-width="2"/><path d="M38 105h44" stroke="#f5b325" stroke-width="5"/><g transform="rotate(-7 60 28)"><path d="M22 15h76v9a5 5 0 0 0 0 10v9H22v-9a5 5 0 0 0 0-10z" fill="#f5b325"/><path d="M78 17v24" stroke="#1b0a38" stroke-width="2" stroke-dasharray="3 4"/><path d="M32 25h36M32 33h24" stroke="#1b0a38" stroke-width="3"/></g></svg></span><span class="door"><i></i><b>Live events</b><em></em></span></button>
-        <h3>Live events</h3>
-        <p>Co-founded Business Entertainment Laurier, the club behind fashion shows, live music events and speaker series</p>
-        <a class="btn" data-link="club" target="_blank" rel="noopener">View club</a>
-      </li>
-    </ul>
+  <section id="stocks">
+    <h2>$10,000 in profitable companies became $94,093</h2>
+    <p class="big">The same money became $67,667 in the market and $31,833 in the least profitable companies. A 14 year backtest, 2010 to 2024.</p>
+    <div class="stock-grid">
+      <div class="card" id="stock-chart"></div>
+      <div class="card notebook" id="notebook"></div>
+    </div>
+    <details><summary>How the strategy works</summary>
+      <ul>
+        <li>Group project for Data Analytics at Laurier, written in <b>SQL</b> in Deepnote and presented in <b>Power BI</b></li>
+        <li>Every July, ranked about 2,900 US companies by gross profit over total assets and split them into three groups. Financial firms are left out</li>
+        <li>Used the financial statements from the year before, so the strategy only knows what an investor would have known at the time</li>
+        <li>Buying the high group and shorting the low group made <b>0.62% a month</b>, with a t-stat of <b>2.9</b>. The high group beat the low group in 9 of 14 years</li>
+        <li>Returns are weighted by company size, from July 2010 to June 2024, before trading costs</li>
+      </ul>
+    </details>
   </section>
 
-  <section id="query" class="wrap">
+  <section id="bel" class="card bel">
+    <div class="bel-text">
+      <h2>Business Entertainment Laurier</h2>
+      <p class="big">Co-founded the club where business students meet the entertainment industry. Now Incoming President, leading 6 directors.</p>
+      <a class="followers" data-link="club" target="_blank" rel="noopener"><b>9,600+</b><span>followers on Instagram<br><u>@belaurier</u></span></a>
+      <ul>
+        <li><b>The Insider</b>, our annual speaker panel, with TSN this fall and speakers such as VPs from IMAX and Spotify</li>
+        <li>First case competition with <b>100+ competitors</b>, sponsored by Bell, Live Nation and Paramount</li>
+        <li><b>Charity Fashion Show</b> at Maxwells in Waterloo</li>
+        <li>Secured <b>$5,000+</b> in sponsorships as VP of Corporate Relations</li>
+      </ul>
+    </div>
+    <div class="posters">
+      <a data-link="insider" target="_blank" rel="noopener"><img src="assets/img/bel-insider.webp" width="603" height="802" loading="lazy" alt="Poster for The Insider from TSN, October 29, 2026"></a>
+      <a data-link="junos" target="_blank" rel="noopener"><img src="assets/img/bel-junos.webp" width="603" height="802" loading="lazy" alt="Poster for a JUNOS night, November 12"></a>
+      <a data-link="fashion" target="_blank" rel="noopener"><img src="assets/img/bel-fashion.webp" width="603" height="802" loading="lazy" alt="Poster for the BEL fashion show, March 12"></a>
+      <a data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-see-you.webp" width="603" height="802" loading="lazy" alt="Event poster, see you 7 to 9 pm"></a>
+      <a data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-shoot-tree.webp" width="603" height="802" loading="lazy" alt="Fashion show photo shoot in the woods"></a>
+      <a data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-shoot-candle.webp" width="603" height="802" loading="lazy" alt="Fashion show photo shoot by candlelight"></a>
+    </div>
+    <img class="hall" src="assets/img/bel-event.webp" width="800" height="450" loading="lazy" alt="A full lecture hall at a Business Entertainment Laurier speaker event">
+  </section>
+
+  <section id="query">
     <h2>Query my resume</h2>
-    <p class="lead">SQLite database of my experience, projects and skills. Select a query or write your own.</p>
+    <p>A real SQLite database running in your browser. Pick a query or write your own.</p>
     <div class="console" data-console></div>
+  </section>
+
+  <section id="sports">
+    <h2>Sports</h2>
+    <p class="big">Ran intramural basketball and badminton at Laurier Athletics for 100+ student athletes and 15+ referees. Snowboards in the winter.</p>
+    <details><summary>More on Laurier Athletics</summary>
+      <ul>
+        <li>Basketball/Badminton Program Manager, May 2023 to December 2025</li>
+        <li>Managed end-to-end logistics for both leagues</li>
+        <li>Introduced a <b>shared scorecard</b> filled out by referees to select players for the all-star game</li>
+      </ul>
+    </details>
+    <div class="sport-grid">
+      <div class="card sport">
+        <div class="sport-bar">
+          <div class="seg" role="group" aria-label="Sport"><button type="button" data-sport="basketball" aria-pressed="true">Basketball</button><button type="button" data-sport="badminton" aria-pressed="false">Badminton</button></div>
+          <p id="gym-hint"></p>
+        </div>
+        <canvas id="gym" class="gym"></canvas>
+      </div>
+      <div class="card sport">
+        <div class="sport-bar"><h3>Snowboarding</h3><p>Tap for a 360.</p></div>
+        <canvas id="snow" class="snow" tabindex="0" role="button" aria-label="Snowboarder on a hill. Press for a 360."></canvas>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer id="contact" class="wrap">
   <h2>Contact</h2>
-  <p class="lead">Open to product, data and technology roles.</p>
+  <p>Open to product, data and technology roles.</p>
   <button class="mail" type="button" data-copy-email>bham2783@mylaurier.ca</button>
-  <div class="row">
-    <a class="btn" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" data-link="github" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-  </div>
 </footer>
 
 <dialog id="search" aria-label="Search the site">
@@ -205,11 +204,14 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="content.js"></script>
+<script src="stocks-data.js"></script>
 <script src="ui.js"></script>
 <script src="scene.js"></script>
 <script src="demos.js"></script>
+<script src="stocks.js"></script>
 <script src="app.js"></script>
 <script src="gym.js"></script>
+<script src="snow.js"></script>
 <script src="desktop.js"></script>
 </body>
 </html>
