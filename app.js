@@ -1,7 +1,5 @@
 (() => {
-  const D = window.KRISH, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-  window.UI = { $, $$, el };
+  const D = window.KRISH, { $, $$, el } = UI;
 
   $$('[data-link]').forEach(a => { const u = D.links[a.dataset.link]; if (u) { a.href = u; a.hidden = false; } else a.hidden = true; });
   const mac = /Mac|iPhone|iPad/.test(navigator.platform); $('[data-mod]').textContent = mac ? '⌘K' : 'Ctrl K';
@@ -15,15 +13,16 @@
 
   // clock and slider
   const slider = $('#time'), text = $('#clock-text'), nowBtn = $('#now');
-  const fmt = UI.fmt = h => { const m = Math.floor(h * 60 + .01) % 1440, H = Math.floor(m / 60); return `${H % 12 || 12}:${String(m % 60).padStart(2, '0')} ${H < 12 ? 'am' : 'pm'}`; };
+  const fmt = UI.fmt;
   const paint = ({ h, manual }) => { text.textContent = fmt(h) + ' in Toronto'; if (document.activeElement !== slider || !manual) slider.value = Math.round(h * 60); slider.setAttribute('aria-valuetext', fmt(h)); nowBtn.hidden = !manual; };
   document.addEventListener('hour', e => paint(e.detail)); slider.oninput = () => Scene.set(slider.value / 60); nowBtn.onclick = () => { slider.blur(); Scene.now(); };
   paint({ h: Scene.hour, manual: /[?&]t=/.test(location.search) });
 
-  // the line
-  $('#line').append(...D.jobs.map(j => el('li', { className: j.next ? 'stop next' : 'stop' },
-    el('div', { className: 'when', textContent: j.when }),
-    el('div', {}, el('h3', {}, j.company, el('small', { textContent: j.title })), el('ul', {}, ...j.points.map(p => el('li', {}, ...p.split('**').map((t, i) => i % 2 ? el('b', { textContent: t }) : t))))))));
+  // work: one line, one demo, and the full version behind a toggle
+  const rich = p => p.split('**').map((t, i) => i % 2 ? el('b', { textContent: t }) : t);
+  const more = (label, groups) => el('details', {}, el('summary', { textContent: label }), el('div', { className: 'more' }, ...groups.map(([h, list]) => el('div', {}, el('h4', { textContent: h }), el('ul', {}, ...list.map(p => el('li', {}, ...rich(p))))))));
+  $('#line').append(...D.work.map(j => el('li', { className: j.next ? 'stop next' : 'stop' },
+    el('div', { className: 'say' }, el('h3', { textContent: j.company }), el('p', { className: 'role', textContent: j.role }), el('p', { className: 'big', textContent: j.line })), UI.demos[j.demo](), more('More on ' + j.company, j.more))));
 
   // GitHub activity: real numbers only, and only once there are 200+ in a year
   fetch('/api/contributions').then(r => r.ok ? r.json() : Promise.reject()).then(({ total, days }) => {
@@ -38,7 +37,7 @@
   const fresh = SQL => {
     const db = new SQL.Database();
     db.run('CREATE TABLE jobs(company TEXT,title TEXT,team TEXT,started TEXT,ended TEXT,months INTEGER,notes TEXT);CREATE TABLE projects(name TEXT,year INTEGER,ai INTEGER,what TEXT,stack TEXT,link TEXT);CREATE TABLE skills(name TEXT,kind TEXT);');
-    D.jobs.forEach(j => db.run('INSERT INTO jobs VALUES(?,?,?,?,?,?,?)', [j.company, j.title, j.team, j.start, j.end, j.months, j.points.join('. ').replaceAll('**', '')]));
+    D.jobs.forEach(j => db.run('INSERT INTO jobs VALUES(?,?,?,?,?,?,?)', [j.company, j.title, j.team, j.start, j.end, j.months, j.note]));
     D.projects.forEach(p => db.run('INSERT INTO projects VALUES(?,?,?,?,?,?)', [p.name, p.year, p.ai, p.what, p.stack, p.link])); D.skills.forEach(s => db.run('INSERT INTO skills VALUES(?,?)', s)); return db;
   };
   UI.console = box => {
@@ -69,7 +68,7 @@
   // search
   const dlg = $('#search'), q = $('#search-input'), list = $('#search-list'), go = id => () => $(id).scrollIntoView(), open = u => () => window.open(u, '_blank', 'noopener');
   const sky = h => () => { $('#top').scrollIntoView(); Scene.set(h); };
-  const acts = [['Experience', go('#work'), 'experience jobs sun life fanduel kpmg dayforce'], ['Laurier Athletics', go('#athletics'), 'intramural basketball badminton gym referees'], ['Play free throws', () => UI.play('basketball'), 'basketball game'], ['Play badminton', () => UI.play('badminton'), 'rally game'], ['Projects', go('#projects'), 'trending eats lineupfit club'], ['Interests', go('#interests'), 'lockers food nba live events music'], ['Query my resume', go('#query'), 'sql database'], ['Contact', go('#contact'), 'email hello'], ['Open desktop', () => UI.openDesktop(), 'windows computer game basketball'], ['Open resume', open(D.resume), 'resume cv pdf'], ['Copy email address', copyEmail, 'contact'], ['Open GitHub', open(D.links.github), 'code'], ['Open LinkedIn', open(D.links.linkedin), ''], ['Open LineupFit', open(D.links.lineup), 'nba basketball'], ['Set time to sunrise', sky(Scene.SR + .4), 'time morning'], ['Set time to sunset', sky(Scene.SS - .1), 'time evening'], ['Set time to night', sky(22.5), 'time dark'], ['Set time to now', () => Scene.now(), 'clock']];
+  const acts = [['Work', go('#work'), 'experience jobs work sun life fanduel kpmg dayforce'], ['Laurier Athletics', go('#athletics'), 'intramural basketball badminton gym referees'], ['Play free throws', () => UI.play('basketball'), 'basketball game'], ['Play badminton', () => UI.play('badminton'), 'rally game'], ['Projects', go('#projects'), 'trending eats lineupfit club'], ['Interests', go('#interests'), 'lockers food nba live events music'], ['Query my resume', go('#query'), 'sql database'], ['Contact', go('#contact'), 'email hello'], ['Open desktop', () => UI.openDesktop(), 'windows computer game basketball'], ['Open resume', open(D.resume), 'resume cv pdf'], ['Copy email address', copyEmail, 'contact'], ['Open GitHub', open(D.links.github), 'code'], ['Open LinkedIn', open(D.links.linkedin), ''], ['Open LineupFit', open(D.links.lineup), 'nba basketball'], ['Set time to sunrise', sky(Scene.SR + .4), 'time morning'], ['Set time to sunset', sky(Scene.SS - .1), 'time evening'], ['Set time to night', sky(22.5), 'time dark'], ['Set time to now', () => Scene.now(), 'clock']];
   let hits = [], at = 0;
   const render = () => { const w = q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter(Boolean); hits = acts.filter(a => { const s = (a[0] + ' ' + a[2]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return w.every(x => s.includes(x)); }); at = Math.min(at, Math.max(0, hits.length - 1));
     list.replaceChildren(...(hits.length ? hits.map((a, i) => { const li = el('li', { id: 'hit' + i, textContent: a[0], onclick: () => pick(i), onmousemove: () => { if (at !== i) { at = i; render(); } } }); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === at); return li; }) : [el('li', { className: 'none', textContent: 'No results' })])); q.setAttribute('aria-activedescendant', hits.length ? 'hit' + at : ''); $('[aria-selected=true]', list)?.scrollIntoView({ block: 'nearest' }); };

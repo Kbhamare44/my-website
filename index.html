@@ -17,12 +17,12 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to experience</a>
+<a class="skip" href="#work">Skip to work</a>
 
 <header class="bar">
   <a class="bar-name" href="#top">Krish Bhamare</a>
   <nav aria-label="Sections">
-    <a href="#work">Experience</a>
+    <a href="#work">Work</a>
     <a href="#athletics">Athletics</a>
     <a href="#projects">Projects</a>
     <a href="#interests">Interests</a>
@@ -36,13 +36,9 @@
   <section class="hero" aria-label="Introduction">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <h1>Krish Bhamare</h1>
-      <p>Joining <b>Sun Life</b> as a Digital Project Manager.</p>
-      <p>Business, Data Analytics and Economics @ <b>Laurier</b>.</p>
-      <p>Ran intramural basketball and badminton at <b>Laurier Athletics</b>.</p>
-      <p>Built an AI research intelligence agent at <b>FanDuel</b>.</p>
-      <p>Launched Salesforce training programs at <b>KPMG</b> and drove 70%+ adoption of a new AI sales tool at <b>Dayforce</b>.</p>
-      <p>Built <b>Trending Eats</b>, a food-discovery app on the App Store.</p>
+      <h1><span>Krish</span> <span>Bhamare</span></h1>
+      <p class="hero-line">Business student at Laurier building AI agents, dashboards and a food app.</p>
+      <p>Starting at <b>Sun Life</b> in January. Previously <b>FanDuel</b>, <b>KPMG</b> and <b>Dayforce</b>.</p>
       <div class="hero-actions">
         <button class="btn btn-main" type="button" data-open-desktop>Open desktop</button>
         <a class="btn" href="assets/Krish-Bhamare-Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -58,7 +54,7 @@
   </section>
 
   <section id="work" class="wrap">
-    <h2>Experience</h2>
+    <h2>Work</h2>
     <ol class="line" id="line"></ol>
   </section>
 
@@ -69,10 +65,15 @@
         <p class="lead">Basketball/Badminton Program Manager</p>
         <p>May 2023 to December 2025</p>
       </div>
-      <ul>
-        <li>Oversaw intramural basketball/badminton leagues for <b>100+ student athletes</b>, managing end-to-end logistics and <b>15+ referees</b></li>
-        <li>Introduced a <b>shared scorecard</b> filled out by referees to select players for the all-star game</li>
-      </ul>
+      <div>
+        <p class="big">Ran intramural basketball and badminton for 100+ student athletes, with 15+ referees.</p>
+        <details><summary>More on Laurier Athletics</summary>
+          <ul>
+            <li>Managed end-to-end logistics for both leagues</li>
+            <li>Introduced a <b>shared scorecard</b> filled out by referees to select players for the all-star game</li>
+          </ul>
+        </details>
+      </div>
     </div>
     <div class="wrap gym-bar">
       <div class="seg" role="group" aria-label="Sport">
@@ -89,11 +90,17 @@
     <article class="eats">
       <div class="eats-text">
         <h3>Trending Eats</h3>
-        <ul>
-          <li>Built a mobile food-discovery app, published on the <b>App Store</b>, that turns scattered TikTok recommendations into verified restaurant listings and nearby plans</li>
-          <li>Engineered a multi-agent system with intake, communicator and optimization agents, integrating <b>Gemini</b> and <b>Google Places/Routes</b> APIs to extract restaurant data, coordinate processing and rank recommendations</li>
-        </ul>
-        <p class="stack">React Native, Express, Next.js, PostgreSQL, Gemini, Google Places</p>
+        <p class="big">Turns the food videos on your TikTok into real restaurants you can go to.</p>
+        <details><summary>How it works</summary>
+          <ul>
+            <li>Took the app from idea to <b>App Store</b> release, building the mobile client, REST API, database and AI pipeline</li>
+            <li>The pipeline reads TikTok captions, extracts restaurant details with <b>Gemini</b>, verifies each place with <b>Google Places</b> and loads the valid ones into PostgreSQL</li>
+            <li>A multi-agent system with intake, communicator and optimization agents coordinates the processing and ranks recommendations</li>
+            <li>Chose community submissions over scraping at launch, and designed a trending score based on saves and post age</li>
+            <li>The Express API adds row-level security and proximity search</li>
+          </ul>
+          <p class="stack">React Native (Expo), Express, Next.js, PostgreSQL, Gemini, Google Places</p>
+        </details>
         <div class="row">
           <a class="btn btn-main" data-link="appStore" target="_blank" rel="noopener" hidden>View on the App Store</a>
           <a class="btn" data-link="pipeline" target="_blank" rel="noopener">View pipeline code</a>
@@ -110,25 +117,31 @@
       <article>
         <a class="shot" data-link="lineup" target="_blank" rel="noopener"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
         <h3>LineupFit</h3>
-        <ul>
-          <li>Spin a random NBA team, pick one player, repeat five times, then see how the five-man lineup scores on positional balance and historical on-court chemistry</li>
-          <li>Built a <b>Flask/Python</b> backend to score lineup combinations and surfaced it through a <b>JavaScript</b> frontend with interactive player cards</li>
-        </ul>
-        <p class="stack">Python, Flask, JavaScript</p>
+        <p class="big">Spin an NBA team, pick a player, repeat five times. See if your five fit together.</p>
+        <details><summary>How it works</summary>
+          <ul>
+            <li>Scores each lineup on positional balance and historical on-court chemistry</li>
+            <li><b>Flask/Python</b> backend, <b>JavaScript</b> frontend with interactive player cards</li>
+          </ul>
+        </details>
         <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open demo</a>
       </article>
       <article>
         <a class="shot" data-link="club" target="_blank" rel="noopener"><img src="assets/img/bel-event.webp" width="800" height="450" alt="A full lecture hall at a Business Entertainment Laurier speaker event" loading="lazy"></a>
         <h3>Business Entertainment Laurier</h3>
-        <ul>
-          <li><b>Leading a team of 6</b> Directors in the planning and execution of business entertainment events</li>
-          <li><b>Secured $5,000+</b> in sponsorships from small businesses and corporate partners</li>
-          <li><b>Led the first-ever case competition</b>, attracting <b>100+ competitors</b>, with sponsorship from Bell, Live Nation and Paramount</li>
-        </ul>
-        <p class="stack">Co-Founder, Incoming President</p>
+        <p class="big">Co-founded the club behind fashion shows, live music and speaker nights at Laurier.</p>
+        <details><summary>More on the club</summary>
+          <ul>
+            <li>Incoming President, leading a <b>team of 6</b> directors. Former VP of Corporate Relations</li>
+            <li>Secured <b>$5,000+</b> in sponsorships from small businesses and corporate partners</li>
+            <li>Ran the first case competition with <b>100+ competitors</b>, sponsored by Bell, Live Nation and Paramount</li>
+          </ul>
+        </details>
         <a class="btn" data-link="club" target="_blank" rel="noopener">View club</a>
       </article>
     </div>
+
+    <p class="also"><b>Also built:</b> Gross Profitability Stock Strategy, a group project testing a stock strategy with CTEs and window functions in SQL, with returns and risk shown in Power BI.</p>
 
     <figure class="commits" id="commits" hidden>
       <figcaption><span id="commits-count"></span> <a data-link="github" target="_blank" rel="noopener">@Kbhamare44</a></figcaption>
@@ -166,15 +179,6 @@
     </ul>
   </section>
 
-  <section id="skills" class="wrap">
-    <h2>Technical Skills</h2>
-    <dl>
-      <dt>Languages</dt><dd>SQL, Python, VBA, HTML/CSS, Java</dd>
-      <dt>Product Management</dt><dd>Agile, UAT, A/B testing, Strategic Roadmap Planning, B2B/B2C SaaS Experience, Figma, Amplitude</dd>
-      <dt>Software Proficiency</dt><dd>Excel (Advanced), PivotTables, VLOOKUP, Power BI, Jira, SAP, GSuite</dd>
-    </dl>
-  </section>
-
   <section id="query" class="wrap">
     <h2>Query my resume</h2>
     <p class="lead">SQLite database of my experience, projects and skills. Select a query or write your own.</p>
@@ -201,7 +205,9 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="content.js"></script>
+<script src="ui.js"></script>
 <script src="scene.js"></script>
+<script src="demos.js"></script>
 <script src="app.js"></script>
 <script src="gym.js"></script>
 <script src="desktop.js"></script>
