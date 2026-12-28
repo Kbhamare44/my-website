@@ -90,6 +90,33 @@
   </section>
 
   <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="grid3">
+      <article class="card">
+        <a class="pic pic-chart" href="#stocks" aria-label="Gross profitability results"><svg id="mini" viewBox="0 0 320 150" aria-hidden="true"></svg></a>
+        <h3>Gross profitability strategy</h3>
+        <p>Do more profitable companies make better stocks? Tested on 14 years of US data.</p>
+        <ul class="tags"><li>SQL</li><li>Deepnote</li><li>Power BI</li></ul>
+        <a class="btn" href="#stocks">See the results</a>
+      </article>
+      <article class="card">
+        <a class="pic pic-zoom" data-link="lineup" target="_blank" rel="noopener" aria-label="LineupFit"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
+        <h3>LineupFit</h3>
+        <p>Spin an NBA team, pick a player, repeat five times. Scores your five on positional balance and on-court chemistry.</p>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>JavaScript</li></ul>
+        <a class="btn" data-link="lineup" target="_blank" rel="noopener">Open demo</a>
+      </article>
+      <article class="card">
+        <a class="pic pic-sql" href="#query" aria-label="SQL playground"><code><b>SELECT</b> company, title<br><b>FROM</b> jobs<br><b>ORDER BY</b> started <b>DESC</b>;</code></a>
+        <h3>SQL resume</h3>
+        <p>My experience, projects and stock results as a database you can query in the browser.</p>
+        <ul class="tags"><li>SQLite</li><li>JavaScript</li></ul>
+        <a class="btn" href="#query">Run a query</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="stocks">
     <h2>$10,000 in profitable companies became $94,093</h2>
     <p class="big">The same money became $67,667 in the market and $31,833 in the least profitable companies. A 14 year backtest in SQL and Power BI, 2010 to 2024.</p>
     <div class="stock-grid">
@@ -97,14 +124,6 @@
       <div class="card notebook" data-notebook></div>
     </div>
     <div class="row"><a class="btn btn-main" href="stock-strategy">Read how it works</a></div>
-    <article class="card mini">
-      <a data-link="lineup" target="_blank" rel="noopener" aria-label="LineupFit"><img src="assets/img/lineupfit.webp" width="900" height="434" alt="LineupFit lineup builder" loading="lazy"></a>
-      <div>
-        <h3>LineupFit</h3>
-        <p>Spin an NBA team, pick a player, repeat five times. Scores your five on positional balance and on-court chemistry.</p>
-        <div class="row"><ul class="tags"><li>Python</li><li>Flask</li><li>JavaScript</li></ul><a class="btn" data-link="lineup" target="_blank" rel="noopener">Open demo</a></div>
-      </div>
-    </article>
   </section>
 
   <section id="bel" class="card bel">
