@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trending Eats case study</title>
+<meta name="description" content="How a TikTok link becomes a verified restaurant, and the decisions behind it.">
+<meta property="og:title" content="Trending Eats case study">
+<meta property="og:description" content="How a TikTok link becomes a verified restaurant, and the decisions behind it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://krishbhamare.vercel.app/trending-eats">
+<meta property="og:image" content="https://krishbhamare.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6edef">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap post">
+  <p><a class="btn" href="/">Back to Krish Bhamare</a></p>
+  <h1>How a TikTok link becomes a real restaurant</h1>
+  <p class="big">Trending Eats is a free iOS app for Toronto and the GTA. Send it a food video and it works out which restaurant it is, checks that the place is real and puts it on a map. I designed, built and launched it. It was my first development project.</p>
+  <div class="row">
+    <a class="btn btn-main" href="https://apps.apple.com/ca/app/trending-eats/id6804139499" target="_blank" rel="noopener">Download on the App Store</a>
+    <a class="btn" href="https://github.com/Kbhamare44/trending-eats-Pipeline" target="_blank" rel="noopener">Code</a>
+  </div>
+  <div class="phones">
+    <img src="assets/img/eats-map.webp" width="600" height="1298" alt="Map of food spots">
+    <img src="assets/img/eats-reviews.webp" width="600" height="1298" alt="Restaurant page with a TikTok review">
+    <img src="assets/img/eats-feed.webp" width="600" height="1298" alt="Feed of restaurants">
+  </div>
+
+  <h2>The problem</h2>
+  <p>TikTok is where people find food now, but a saved video is hard to use later. It is one video at a time, with no map and no way to compare places. Often the caption does not even name the restaurant.</p>
+
+  <h2>What happens to a link</h2>
+  <div class="card flow">
+    <div><b>TikTok</b><span>Reads the caption and what is said in the video. No video is downloaded</span></div>
+    <div><b>Gemini</b><span>Decides if it is a restaurant review, then pulls out the name, area and dishes</span></div>
+    <div><b>Google Places</b><span>Checks that the restaurant exists, is open for business and is the right branch</span></div>
+    <div><b>PostgreSQL</b><span>Saves the restaurant, the video and the dishes</span></div>
+    <div><b>App</b><span>Shows it on the map and in the feed, with the video that recommended it</span></div>
+  </div>
+
+  <h2>Four decisions</h2>
+  <h3>People send links. Nothing is scraped.</h3>
+  <p>Scraping TikTok would have filled the map faster. I chose submissions instead, so every restaurant starts with a link that somebody chose to send. The app grows slower, but the data is cleaner and it stays inside the rules of the platform.</p>
+  <h3>When it is not sure, it asks.</h3>
+  <p>&ldquo;Best shawarma in Toronto&rdquo; is a description, not a restaurant. If the name, city or branch is unclear, the app asks the person who sent the link and does not guess. A wrong pin is worse than one extra question.</p>
+  <h3>No score without evidence.</h3>
+  <p>The first version ranked places by saves and post age. With a small number of users, one save could put a restaurant on top. The current score compares this week with last week, and stays blank until there are at least 5 signals.</p>
+  <div class="card weights">
+    <div><span>Growth in saves</span><i style="width:100%"></i><b>40%</b></div>
+    <div><span>Growth in submissions</span><i style="width:62.5%"></i><b>25%</b></div>
+    <div><span>People who used it</span><i style="width:50%"></i><b>20%</b></div>
+    <div><span>How recent it is</span><i style="width:37.5%"></i><b>15%</b></div>
+  </div>
+  <div class="card states">
+    <div><b>Not enough data yet</b>Fewer than 2 signals</div>
+    <div><b>Gaining attention</b>2 to 4 signals, no number shown</div>
+    <div><b>Trending</b>5 or more, with a score</div>
+  </div>
+  <h3>A bad verdict needs more proof than a good one.</h3>
+  <p>The app compares hype with what people say after visiting. These are real businesses, so calling a place overhyped takes more evidence than calling it good. A rating from somebody who went counts for far more than a Google rating.</p>
+
+  <h2>What went wrong</h2>
+  <ul>
+    <li><b>36 submissions were only 11 videos.</b> Links shared from the TikTok app hide the video ID, so the first duplicate check missed them. Each repeat paid for the same AI and map lookups again. It now checks a second time, once the real ID is known</li>
+    <li><b>Bakeries were getting rejected.</b> Google does not label a bakery or a cafe as a restaurant, so my restaurant filter hid places the app was made for. I took the filter out and let the name do the work</li>
+    <li><b>Versions broke the build.</b> A newer Node release would not run Expo, and one library kept crashing the app. I pinned the versions and replaced the library with a built-in screen</li>
+  </ul>
+
+  <h2>Where it is now</h2>
+  <p>It is live on the App Store, free, and covers Toronto and the GTA. It is still early, so the numbers I care about next are how many links turn into a verified restaurant, how many places people save, and how many people come back the week after.</p>
+  <p><a class="btn" href="/">Back to Krish Bhamare</a></p>
+</main>
+</body>
+</html>

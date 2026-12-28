@@ -95,6 +95,5 @@ order by
     Portfolio`]
   ];
   function notebook(box) { const pre = el('pre', { tabIndex: 0 }), tabs = cells.map(([n, code], i) => el('button', { type: 'button', textContent: `${i + 1}. ${n}`, onclick() { show(i); } })), show = i => { pre.innerHTML = UI.sql(cells[i][1]); pre.scrollTop = 0; tabs.forEach((t, j) => t.setAttribute('aria-pressed', i === j)); }; box.append(el('div', { className: 'seg' }, ...tabs), el('h3', { textContent: 'From the Deepnote notebook' }), pre); show(1); return box; }
-  const m = document.getElementById('mini'); [['1', '#93a7ee', 2], ['m', '#0c0c0c', 2, '5 4'], ['3', '#1c37b5', 4]].forEach(([k, c, w, d]) => m.append(sv('polyline', { points: S.growth[k].map((v, i) => (i / 168 * 296 + 12).toFixed(1) + ',' + (138 - v / 100000 * 126).toFixed(1)).join(' '), fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linejoin': 'round', ...(d ? { 'stroke-dasharray': d } : {}) })));
-  chart(document.getElementById('stock-chart')); notebook(document.getElementById('notebook')); return { chart, notebook };
+  document.querySelectorAll('[data-stock-chart]').forEach(chart); document.querySelectorAll('[data-notebook]').forEach(notebook); return { chart, notebook };
 })();

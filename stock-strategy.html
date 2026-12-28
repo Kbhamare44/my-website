@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing a stock strategy with SQL</title>
+<meta name="description" content="Do more profitable companies make better stocks? A 14 year backtest written in SQL.">
+<meta property="og:title" content="Testing a stock strategy with SQL">
+<meta property="og:description" content="Do more profitable companies make better stocks? A 14 year backtest written in SQL.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://krishbhamare.vercel.app/stock-strategy">
+<meta property="og:image" content="https://krishbhamare.vercel.app/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6edef">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap post">
+  <p><a class="btn" href="/">Back to Krish Bhamare</a></p>
+  <h1>Do more profitable companies make better stocks?</h1>
+  <p class="big">In this test, yes. $10,000 in the most profitable third of US companies became $94,093 over 14 years. The market turned the same money into $67,667.</p>
+  <p>This was a group project for Data Analytics at Laurier. The analysis is SQL in Deepnote and the presentation was in Power BI.</p>
+  <div class="card wide" data-stock-chart></div>
+
+  <h2>The idea</h2>
+  <p>In 2013 the economist Robert Novy-Marx showed that companies with high gross profit compared to their assets tend to earn higher returns. We tested whether it still held from 2010 to 2024.</p>
+  <p>Gross profitability is sales minus the cost of goods sold, divided by total assets. Banks and insurers are left out, as in the original study, because their statements do not work the same way.</p>
+
+  <h2>Building it</h2>
+  <ul>
+    <li>Every July, rank about 2,900 companies and split them into three equal groups with <b>ntile(3)</b></li>
+    <li>Hold each group for 12 months, weighted by company size, then rank again</li>
+    <li>Compare each group with the market using returns, drawdowns and a CAPM regression</li>
+  </ul>
+  <div class="card notebook wide" data-notebook></div>
+
+  <h2>Not cheating by accident</h2>
+  <p>The easiest way to get a great backtest is to use information nobody had yet. A company reports its December results months later, so each July only uses statements from the year before.</p>
+  <p>We also did not require a company to survive the full 12 months. Dropping the ones that failed would have made every group look better than it was.</p>
+  <p>A duplicate check turned up two stocks with two records in the same year. In both cases a shell company had merged with a drug company, so the records were different companies under one stock. We kept them.</p>
+
+  <h2>What we found</h2>
+  <ul>
+    <li>Returns went up from the low group to the middle to the high group, which is the pattern you would expect if the idea is right</li>
+    <li>Buying the high group and shorting the low group made <b>0.62% a month</b>, with a t-stat of <b>2.9</b>. Above 2 is usually called significant</li>
+    <li>The high group beat the low group in <b>9 of 14 years</b>, so it takes patience</li>
+    <li>It was not just more risk. The high group had a beta of <b>0.97</b>, slightly below the market</li>
+  </ul>
+
+  <h2>Reasons to be careful</h2>
+  <ul>
+    <li>There are no trading costs or taxes in these numbers</li>
+    <li>The gap was wider after 2020, at 0.96% a month against 0.46% before, but that is only 54 months and the t-stat is 1.8</li>
+    <li>The high group still fell 30% at its worst point</li>
+    <li>Missing returns when a company delists are a limit of the data</li>
+  </ul>
+  <p>This is a class project and not investment advice.</p>
+  <p><a class="btn" href="/">Back to Krish Bhamare</a></p>
+</main>
+<script src="stocks-data.js"></script>
+<script src="ui.js"></script>
+<script src="stocks.js"></script>
+</body>
+</html>

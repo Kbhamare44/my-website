@@ -10,7 +10,7 @@ window.KRISH = {
     insider: 'https://www.instagram.com/belaurier/p/DfAIn4Rpnnq/', junos: 'https://www.instagram.com/belaurier/p/Dfp-RcYoJn6/', fashion: 'https://www.instagram.com/belaurier/p/DVZZxbgAelH/',
     pipeline: 'https://github.com/Kbhamare44/trending-eats-Pipeline',
     lineup: 'https://ultimate-lineup.onrender.com/',
-    appStore: '' // paste the App Store link here and a button appears by itself
+    appStore: 'https://apps.apple.com/ca/app/trending-eats/id6804139499'
   },
   // One line per job on the page. `more` is the full version, merged from every resume.
   work: [
@@ -49,7 +49,7 @@ window.KRISH = {
     { company: 'Dayforce', title: 'Global Innovations Intern', team: 'Change Management', start: '2025-01', end: '2025-04', months: 4, note: '70%+ adoption of a new AI sales tool, Power BI dashboard saving 20+ hours a month' }
   ],
   projects: [
-    { name: 'Trending Eats', year: 2026, ai: 1, what: 'Mobile food-discovery app that turns scattered TikTok recommendations into verified restaurant listings and nearby plans', stack: 'React Native, Express, Next.js, PostgreSQL, Gemini, Google Places', link: 'https://github.com/Kbhamare44/trending-eats-Pipeline' },
+    { name: 'Trending Eats', year: 2026, ai: 1, what: 'Mobile food-discovery app that turns scattered TikTok recommendations into verified restaurant listings and nearby plans', stack: 'React Native, Express, Next.js, PostgreSQL, Gemini, Google Places', link: 'https://apps.apple.com/ca/app/trending-eats/id6804139499' },
     { name: 'AI research intelligence agent', year: 2026, ai: 1, what: 'Synthesizes Slack discussions and verified sources into insights and marketing recommendations for FanDuel', stack: 'Claude Code, Copilot Studio', link: null },
     { name: 'LineupFit', year: 2026, ai: 0, what: 'NBA lineup simulator that scores positional balance and on-court chemistry', stack: 'Python, Flask, JavaScript', link: 'https://ultimate-lineup.onrender.com/' },
     { name: 'Gross Profitability Stock Strategy', year: 2026, ai: 0, what: 'Group project testing a stock strategy with CTEs and window functions, with returns and risk in Power BI', stack: 'SQL, Deepnote, Power BI', link: null },
